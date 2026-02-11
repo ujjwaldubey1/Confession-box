@@ -1,0 +1,45 @@
+.theme-toggle {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-subtle);
+    background: var(--glass-bg);
+    color: var(--clr-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.theme-toggle:hover {
+    background: var(--clr-bg-dark);
+    border-color: var(--clr-secondary);
+    transform: scale(1.05);
+}
+
+.theme-icon {
+    position: absolute;
+    transition: transform var(--transition), opacity var(--transition);
+}
+
+.theme-icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.theme-icon-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+}
+
+html.dark .theme-icon-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+}
+
+html.dark .theme-icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}

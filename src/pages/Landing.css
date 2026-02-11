@@ -1,0 +1,243 @@
+/* ── Landing Page ────────────────────────────────────────────────── */
+
+/* Hero */
+.hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--hero-gradient);
+    transition: background var(--transition);
+}
+
+.hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding-top: 20px;
+    padding-bottom: 60px;
+}
+
+.hero-title {
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    color: var(--clr-text);
+    margin-bottom: 18px;
+    line-height: 1.15;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--clr-primary), #e91e63, #ff6090);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--clr-text-light);
+    margin-bottom: 36px;
+    font-weight: 400;
+}
+
+.hero-subtitle .script-text {
+    font-size: 1.15em;
+    color: var(--clr-primary);
+    -webkit-text-fill-color: var(--clr-primary);
+}
+
+.btn-hero {
+    font-size: 1.1rem;
+    padding: 16px 40px;
+}
+
+.hero-counter {
+    margin-top: 24px;
+    font-size: 0.95rem;
+    color: var(--clr-text-light);
+    font-weight: 500;
+}
+
+.countdown-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--clr-primary), #e91e63);
+    color: var(--clr-white);
+    padding: 8px 20px;
+    border-radius: var(--radius-full);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 15px rgba(255, 23, 68, 0.3);
+}
+
+/* Decorative blobs */
+.hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    z-index: 0;
+}
+
+.hero-blob-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--clr-primary);
+    top: -100px;
+    right: -100px;
+}
+
+.hero-blob-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--clr-secondary);
+    bottom: -50px;
+    left: -80px;
+}
+
+.hero-blob-3 {
+    width: 200px;
+    height: 200px;
+    background: #ff6090;
+    top: 50%;
+    left: 60%;
+}
+
+html.dark .hero-blob {
+    opacity: 0.2;
+}
+
+/* How It Works */
+.how-it-works {
+    padding: 80px 0 64px;
+    background: var(--clr-surface);
+    transition: background var(--transition);
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin-bottom: 48px;
+    color: var(--clr-text);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.step-card {
+    background: var(--clr-bg);
+    border-radius: var(--radius-lg);
+    padding: 32px 20px 26px;
+    text-align: center;
+    position: relative;
+    border: 1px solid var(--border-subtle);
+    transition: all var(--transition);
+}
+
+.step-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--clr-secondary);
+}
+
+html.dark .step-card {
+    background: var(--clr-bg-dark);
+}
+
+.step-icon-wrap {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--clr-primary), #ff6090);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 16px rgba(255, 23, 68, 0.3);
+}
+
+.step-icon-wrap-nft {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+}
+
+.step-card-nft:hover .step-icon-wrap-nft {
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+}
+
+.step-number {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-family: var(--ff-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--clr-primary);
+    opacity: 0.12;
+}
+
+html.dark .step-number {
+    opacity: 0.18;
+}
+
+.step-card h3 {
+    font-family: var(--ff-display);
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+    color: var(--clr-text);
+}
+
+.step-card p {
+    font-size: 0.88rem;
+    color: var(--clr-text-light);
+    line-height: 1.55;
+}
+
+.cta-bottom {
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 18px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+}
+
+@media (max-width: 640px) {
+    .btn-hero {
+        font-size: 1rem;
+        padding: 14px 32px;
+    }
+
+    .how-it-works {
+        padding: 60px 0 44px;
+    }
+
+    .step-card {
+        padding: 28px 18px 24px;
+    }
+}

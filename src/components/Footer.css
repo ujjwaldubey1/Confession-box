@@ -1,0 +1,31 @@
+.footer {
+    text-align: center;
+    padding: 32px 20px;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--glass-bg);
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.footer-quote {
+    font-size: 1rem;
+    color: var(--clr-text-light);
+    margin-bottom: 12px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+.footer-made {
+    font-size: 0.82rem;
+    color: var(--clr-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.footer-heart {
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}

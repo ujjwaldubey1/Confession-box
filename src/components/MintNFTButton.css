@@ -1,0 +1,123 @@
+.mint-container {
+  padding: 16px 0;
+  text-align: center;
+}
+
+.mint-container.mint-variant-inline {
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--clr-bg-dark);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.mint-btn {
+  background: linear-gradient(135deg, var(--clr-primary) 0%, #ff4081 100%);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 23, 68, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.mint-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 23, 68, 0.4);
+}
+
+.mint-nft-placeholder {
+  padding: 12px;
+  font-size: 0.9rem;
+  color: var(--clr-text-light);
+  background: var(--clr-bg-dark);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.mint-status-box,
+.mint-success-box {
+  background: var(--clr-surface);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.mint-spinner {
+  font-size: 2.5rem;
+  animation: mint-spin 2s linear infinite;
+}
+
+@keyframes mint-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.mint-small {
+  font-size: 0.875rem;
+  color: var(--clr-text-light);
+  margin-top: 6px;
+}
+
+.mint-success-box h3 {
+  margin: 0 0 12px;
+  color: var(--clr-primary);
+}
+
+.mint-rarity-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.mint-nft-preview {
+  width: 100%;
+  max-width: 320px;
+  border-radius: var(--radius-md);
+  margin: 16px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mint-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.mint-link-btn {
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+  background: var(--clr-primary);
+  color: white;
+}
+
+.mint-link-btn:hover {
+  transform: translateY(-2px);
+}
+
+.mint-link-opensea {
+  background: #2081e2;
+}
+
+.mint-testnet-note {
+  font-size: 0.8rem;
+  color: var(--clr-text-light);
+  margin-top: 12px;
+}

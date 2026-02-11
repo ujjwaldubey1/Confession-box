@@ -1,0 +1,328 @@
+/* ══════════════════════════════════════════════════════════════════
+   GLOBALS — Valentine Crush Confession App
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── CSS Custom Properties ───────────────────────────────────────── */
+:root {
+  --clr-primary: #FF1744;
+  --clr-primary-dark: #d50032;
+  --clr-secondary: #FFB6C1;
+  --clr-accent: #E8C5C5;
+  --clr-bg: #FFF5F7;
+  --clr-bg-dark: #FFE8EE;
+  --clr-surface: #ffffff;
+  --clr-text: #4A154B;
+  --clr-text-light: #7B3F7D;
+  --clr-white: #ffffff;
+  --clr-error: #FF1744;
+  --clr-success: #4CAF50;
+
+  --border-subtle: rgba(255, 182, 193, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --hero-gradient: linear-gradient(170deg, #fff5f7 0%, #ffe0e8 40%, #ffd6e0 100%);
+
+  --ff-display: 'Playfair Display', Georgia, serif;
+  --ff-body: 'Poppins', 'Segoe UI', sans-serif;
+  --ff-script: 'Dancing Script', cursive;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 12px rgba(255, 23, 68, 0.08);
+  --shadow-md: 0 6px 24px rgba(255, 23, 68, 0.12);
+  --shadow-lg: 0 12px 40px rgba(255, 23, 68, 0.18);
+  --shadow-glow: 0 0 32px rgba(255, 23, 68, 0.25);
+
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark mode */
+html.dark {
+  --clr-primary: #ff4d6d;
+  --clr-primary-dark: #ff1744;
+  --clr-secondary: #c9184a;
+  --clr-accent: #ff8fa3;
+  --clr-bg: #1a0a0e;
+  --clr-bg-dark: #2d0f18;
+  --clr-surface: #261018;
+  --clr-text: #fff0f3;
+  --clr-text-light: #c4a4ad;
+  --clr-white: #fff0f3;
+
+  --border-subtle: rgba(255, 182, 193, 0.15);
+  --glass-bg: rgba(38, 16, 24, 0.85);
+  --hero-gradient: linear-gradient(170deg, #1a0a0e 0%, #2d0f18 40%, #3d1220 100%);
+
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 32px rgba(255, 77, 109, 0.2);
+}
+
+/* ── Reset ───────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--ff-body);
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background var(--transition), color var(--transition);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--clr-primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+a:hover {
+  color: var(--clr-primary-dark);
+}
+
+button {
+  font-family: var(--ff-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input,
+textarea {
+  font-family: var(--ff-body);
+  border: none;
+  outline: none;
+}
+
+/* ── Utility ─────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  padding-top: 80px;
+  padding-bottom: 60px;
+  position: relative;
+}
+
+/* ── Typography ──────────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.script-text {
+  font-family: var(--ff-script);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all var(--transition);
+  min-height: 48px;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--clr-primary), #FF6090);
+  color: var(--clr-white);
+  box-shadow: var(--shadow-md);
+}
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: var(--shadow-glow);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--clr-surface);
+  color: var(--clr-primary);
+  border: 2px solid var(--clr-secondary);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover {
+  background: var(--clr-bg-dark);
+  border-color: var(--clr-primary);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: var(--clr-white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* ── Form Elements ───────────────────────────────────────────────── */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--clr-text);
+  font-size: 0.95rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid var(--clr-accent);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  transition: all var(--transition);
+}
+.form-input:focus {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 4px rgba(255, 23, 68, 0.1);
+}
+.form-input::placeholder {
+  color: var(--clr-accent);
+}
+.form-input.error {
+  border-color: var(--clr-error);
+  box-shadow: 0 0 0 4px rgba(255, 23, 68, 0.1);
+}
+
+.form-helper {
+  font-size: 0.82rem;
+  color: var(--clr-text-light);
+  margin-top: 6px;
+}
+
+.form-error {
+  font-size: 0.82rem;
+  color: var(--clr-error);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.char-count {
+  font-size: 0.8rem;
+  text-align: right;
+  color: var(--clr-text-light);
+  margin-top: 4px;
+}
+.char-count.warn {
+  color: var(--clr-primary);
+  font-weight: 600;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────── */
+.card {
+  background: var(--clr-surface);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-subtle);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+html.dark .glass-card {
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* ── Toggle Switch ───────────────────────────────────────────────── */
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  background: var(--clr-accent);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background var(--transition);
+  flex-shrink: 0;
+}
+.toggle.active {
+  background: var(--clr-primary);
+}
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--clr-white);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: transform var(--transition);
+}
+.toggle.active::after {
+  transform: translateX(24px);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+  .card, .glass-card {
+    padding: 24px 20px;
+  }
+  .btn {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+}
